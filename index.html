@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#54136b">
+  <title>BD TechStudio | ICT + Design Exhibition</title>
+  <link rel="icon" href="images/bdsis-circle.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading screen -->
+  <section id="loader" class="screen loader-screen">
+    <div class="loader-brand">
+      <div class="logo-ring"><img src="images/bdsis-circle.jpg" alt="B.D. Somani International School"></div>
+      <div class="loader-title">BD TECHSTUDIO</div>
+      <p>ICT + DESIGN EXHIBITION</p>
+      <div class="loading-track"><span></span></div>
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section id="welcome-screen" class="screen welcome-screen hidden">
+    <header class="site-header">
+      <img src="images/bdsis-rectangle.jpg" alt="B.D. Somani International School">
+      <span class="header-tag">ICT + DESIGN EXHIBITION</span>
+    </header>
+    <main class="welcome-content">
+      <div class="eyebrow">WELCOME TO BD TECHSTUDIO</div>
+      <h1>Ideas become<br><em>experiences.</em></h1>
+      <p>Explore the creativity, coding and design thinking of our young innovators.</p>
+      <button class="primary-button" onclick="beginJourney()">Begin your journey <span>→</span></button>
+    </main>
+    <div class="welcome-footer"><span>LEARN · CREATE · PLAY</span><span>STUDENT SHOWCASE</span></div>
+  </section>
+
+  <!-- Registration -->
+  <section id="registration-screen" class="screen form-screen hidden">
+    <header class="site-header">
+      <img src="images/bdsis-rectangle.jpg" alt="B.D. Somani International School">
+      <span class="header-tag">VISITOR REGISTRATION</span>
+    </header>
+    <main class="glass-panel registration-panel">
+      <div class="eyebrow">LET'S GET STARTED</div>
+      <h1>Who’s exploring<br><em>with us today?</em></h1>
+      <p class="intro">Enter the student details to begin your exhibition journey.</p>
+      <form id="student-form">
+        <label for="student-name">Student name</label>
+        <input id="student-name" name="studentName" type="text" autocomplete="name" placeholder="Enter student's full name" required maxlength="80">
+        <fieldset>
+          <legend>Class section</legend>
+          <div class="section-options">
+            <label class="section-option"><input type="radio" name="section" value="3A" required><span>3A</span></label>
+            <label class="section-option"><input type="radio" name="section" value="3B"><span>3B</span></label>
+            <label class="section-option"><input type="radio" name="section" value="3C"><span>3C</span></label>
+          </div>
+        </fieldset>
+        <button class="primary-button full-button" type="submit">Explore the exhibition <span>→</span></button>
+      </form>
+    </main>
+    <div class="screen-footnote">BD TECHSTUDIO <span>•</span> LEARN · CREATE · PLAY</div>
+  </section>
+
+  <!-- Zone selection: show only the four complete image cards -->
+  <section id="zones-screen" class="screen zones-screen hidden">
+    <div class="zones-grid">
+      <button type="button" class="zone-image-card" onclick="showZone('blockyard')" aria-label="Open Blockyard games">
+        <img src="images/01-Blockyard.png" alt="Blockyard zone card">
+      </button>
+
+      <button type="button" class="zone-image-card" onclick="showZone('portico')" aria-label="Open Portico games">
+        <img src="images/02-Portico.png" alt="Portico zone card">
+      </button>
+
+      <button type="button" class="zone-image-card" onclick="showZone('reception-a')" aria-label="Open Reception A games">
+        <img src="images/03-Reception-A.png" alt="Reception A zone card">
+      </button>
+
+      <button type="button" class="zone-image-card" onclick="showZone('reception-b')" aria-label="Open Reception B games">
+        <img src="images/04-Reception-B.png" alt="Reception B zone card">
+      </button>
+    </div>
+  </section>
+
+  <!-- Zone detail -->
+  <section id="zone-detail-screen" class="screen content-screen hidden">
+    <header class="site-header">
+      <img src="images/bdsis-rectangle.jpg" alt="B.D. Somani International School">
+      <span class="header-tag">EXHIBITION DIRECTORY</span>
+    </header>
+    <main class="page-wrap detail-wrap">
+      <button class="back-button" onclick="backToZones()">← All zones</button>
+      <div class="detail-heading">
+        <div class="eyebrow" id="detail-zone-label"></div>
+        <h1 id="detail-zone-title"></h1>
+        <p id="detail-zone-description"></p>
+      </div>
+      <div class="activities-title"><h2>Experiences in this zone</h2><span id="activity-count"></span></div>
+      <div id="activities-list" class="activity-grid"></div>
+      <div class="detail-bottom"><button class="secondary-button" onclick="backToZones()">Back to exhibition zones</button><button class="primary-button" onclick="openFeedback()">Finish &amp; feedback <span>→</span></button></div>
+    </main>
+    <footer class="site-footer"><span>BD TECHSTUDIO</span><span>LEARN · CREATE · PLAY</span></footer>
+  </section>
+
+  <!-- Feedback -->
+  <section id="feedback-screen" class="screen form-screen hidden">
+    <header class="site-header">
+      <img src="images/bdsis-rectangle.jpg" alt="B.D. Somani International School">
+      <span class="header-tag">VISITOR FEEDBACK</span>
+    </header>
+    <main class="glass-panel feedback-panel">
+      <div class="eyebrow">BD TECHSTUDIO · YOUR VOICE MATTERS</div>
+      <h1>Share your<br><em>experience.</em></h1>
+      <p class="intro">Thank you for exploring our students’ learning and creativity. We’d love to hear what stood out to you.</p>
+      <form id="feedback-form">
+        <label for="feedback-rating">How would you rate the exhibition?</label>
+        <select id="feedback-rating" required>
+          <option value="">Choose a rating</option>
+          <option value="5">5 — Excellent</option>
+          <option value="4">4 — Very good</option>
+          <option value="3">3 — Good</option>
+          <option value="2">2 — Fair</option>
+          <option value="1">1 — Needs improvement</option>
+        </select>
+        <label for="feedback-comment">Your feedback <span class="label-note">Optional · up to 150 words</span></label>
+        <textarea id="feedback-comment" rows="5" maxlength="1500" placeholder="Tell us about your favourite experience…"></textarea>
+        <div class="word-counter"><span id="word-count">0</span> / 150 words</div>
+        <button class="primary-button full-button" type="submit">Submit feedback <span>→</span></button>
+      </form>
+    </main>
+    <button class="feedback-back" onclick="backToZones()">← Return to exhibition zones</button>
+  </section>
+
+  <!-- Confirmation -->
+  <section id="thankyou-screen" class="screen thankyou-screen hidden">
+    <div class="thankyou-orbit orbit-one"></div><div class="thankyou-orbit orbit-two"></div>
+    <main class="glass-panel thankyou-panel">
+      <div class="completion-mark">✓</div>
+      <div class="eyebrow">BD TECHSTUDIO · VISIT COMPLETE</div>
+      <h1>Thank <em>you!</em></h1>
+      <p>Your feedback has been received. Thank you for celebrating our students’ creativity, curiosity and learning.</p>
+      <div class="thankyou-divider"></div>
+      <h2>Enjoy the rest of your day.</h2>
+      <img src="images/bdsis-rectangle.jpg" alt="B.D. Somani International School" class="thankyou-logo">
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
